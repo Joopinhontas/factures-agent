@@ -1,0 +1,20 @@
+# Secrets — NEVER commit to git
+.env
+credentials/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp

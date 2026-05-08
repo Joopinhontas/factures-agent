@@ -1,0 +1,31 @@
+services:
+  factures-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: factures-agent
+    restart: unless-stopped
+    mem_limit: 1g
+    user: "1000:1000"
+    env_file: .env
+    ports:
+      - "8091:8091"
+    volumes:
+      - ./data:/app/data
+      - ./credentials:/app/credentials:ro
+    environment:
+      - TZ=Europe/Paris
+      - PYTHONUNBUFFERED=1
+    networks:
+      - default
+      - ollama_network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  ollama_network:
+    external: true
+    name: ollama_default  # Change to match your Ollama Docker network name

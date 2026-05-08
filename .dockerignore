@@ -1,0 +1,13 @@
+data/
+credentials/
+__pycache__/
+*.pyc
+tests/
+*.md
+ENVIRONMENT.md
+SETUP.md
+README.md
+QUESTIONS.md
+CHANGELOG.md
+.vscode/
+.idea/
